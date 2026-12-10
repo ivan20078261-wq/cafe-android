@@ -762,6 +762,7 @@ export default function ComanderaDigital() {
   return (
     <div
       className="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface relative flex flex-col"
+      style={{ marginLeft: "auto", marginRight: "auto" }}
       data-stitch-vh="min-h-[884px]===min-h-screen"
     >
       <section
