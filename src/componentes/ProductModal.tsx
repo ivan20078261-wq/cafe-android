@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { colors } from "../../services/colors";
+import {
+  optimizedImageUrl,
+  restoreOriginalImage,
+} from "../imageOptimizer";
 import type { MenuItem } from "./menu";
 import type { Grupo } from "./SelectorModificadores";
 import SelectorModificadores from "./SelectorModificadores";
@@ -89,7 +93,7 @@ export default function ProductModal({
         inset: 0,
         background: "rgba(28,25,23,0.45)",
         alignItems: "flex-end",
-        zIndex: 1000,
+        zIndex: 1100,
         display: "flex",
         justifyContent: "center",
       }}
@@ -146,8 +150,14 @@ export default function ProductModal({
               }}
             >
               <img
-                src={cafe.imagen_url}
+                src={optimizedImageUrl(cafe.imagen_url, {
+                  width: 960,
+                  fit: "inside",
+                })}
                 alt={cafe.nombre}
+                decoding="async"
+                data-original-src={cafe.imagen_url}
+                onError={restoreOriginalImage}
                 style={{
                   width: "100%",
                   height: "100%",

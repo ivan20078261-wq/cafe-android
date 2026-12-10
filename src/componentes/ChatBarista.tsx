@@ -21,7 +21,7 @@ export default function ChatBarista({ items, onClose }: { items: { nombre: strin
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Bienvenido. Soy el barista de Café Central. ¿En qué puedo ayudarlo?",
+      content: "Bienvenido. Soy el barista. ¿En qué puedo ayudarlo?",
     },
   ]);
   const [input, setInput] = useState("");
