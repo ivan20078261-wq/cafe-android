@@ -76,17 +76,6 @@ const PASOS = [
   },
 ];
 
-function nombreComercio(slug: string | undefined): string {
-  if (!slug) return "Café Central";
-  return (
-    {
-      "cafe-central": "Café Central",
-      "panaderia-sol": "Panadería El Sol",
-      "resto-verde": "Restó Verde",
-    }[slug] ?? "Comercio"
-  );
-}
-
 function formatARS(amount: number) {
   return "$" + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
@@ -157,8 +146,8 @@ export default function ComanderaDigital() {
   const cantidadPedido = pedido.reduce((s, i) => s + i.cantidad, 0);
 
   useEffect(() => {
-    document.title = `Comandera Digital - ${nombreComercio(comercio_slug)}`;
-  }, [comercio_slug]);
+    document.title = mesa ? `Mesa ${mesa}` : "Mesa";
+  }, [mesa]);
 
   useEffect(() => {
     let activo = true;
