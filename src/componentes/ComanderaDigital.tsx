@@ -7,7 +7,6 @@ import {
   restoreOriginalImage,
 } from "../imageOptimizer";
 import ProductModal from "./ProductModal";
-import ChatBarista from "./ChatBarista";
 import {
   categoriasDeItems,
   etiquetaDe,
@@ -101,7 +100,6 @@ export default function ComanderaDigital() {
   const [showPedido, setShowPedido] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
-  const [chatAbierto, setChatAbierto] = useState(false);
   const [verSeguimiento, setVerSeguimiento] = useState(false);
 
   const [pedidoId, setPedidoId] = useState<string | number | null>(() => {
@@ -1048,41 +1046,7 @@ export default function ComanderaDigital() {
         </section>
       </main>
 
-      {/* 5. Floating AI Barista Button */}
-      <div className="fixed bottom-20 right-page-margin z-40 flex items-center gap-gutter-sm pointer-events-none">
-        <div className="bg-light-surface-container-lowest text-light-on-surface rounded-full px-gutter-md py-gutter-xs shadow-md border border-light-outline-variant pointer-events-auto">
-          <span data-design-text-token="label-md" className="font-label text-label-md whitespace-nowrap">
-            Barista IA
-          </span>
-        </div>
-        <button
-          type="button"
-          aria-label="Consultar al Barista IA"
-          onClick={() => setChatAbierto(true)}
-          className="pointer-events-auto w-12 h-12 rounded-full bg-forest-green text-golden-cream flex items-center justify-center shadow-lg transition-transform duration-state-change ease-state-change active:scale-95"
-        >
-          <svg
-            className="w-6 h-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            ></path>
-            <path
-              d="M12.5 7.5L13.3 9.7L15.5 10.5L13.3 11.3L12.5 13.5L11.7 11.3L9.5 10.5L11.7 9.7L12.5 7.5Z"
-              fill="currentColor"
-            ></path>
-          </svg>
-        </button>
-      </div>
-
-      {/* 6. Sticky Bottom Cart Bar */}
+      {/* Sticky Bottom Cart Bar */}
       {pedido.length > 0 && (
         <div className="fixed bottom-gutter-md left-0 right-0 z-40 px-page-margin max-w-[390px] mx-auto">
           <div className="w-full rounded-full bg-forest-green text-light-on-primary pl-gutter-lg pr-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-sm shadow-xl">
@@ -1704,9 +1668,6 @@ export default function ComanderaDigital() {
         />
       )}
 
-      {chatAbierto && (
-        <ChatBarista items={productos} onClose={() => setChatAbierto(false)} />
-      )}
     </div>
   );
 }
